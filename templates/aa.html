@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Bank Statement</title>
+</head>
+<body>
+    <h2>📤 Upload Your Bank Statement</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file">Choose file (PDF, Excel, CSV, TXT):</label><br>
+        <input type="file" name="file" required><br><br>
+
+        <label for="password">PDF Password (if needed):</label><br>
+        <input type="text" name="password" placeholder="Leave blank if not locked"><br><br>
+
+        <button type="submit">Upload & Analyze</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parsed Transactions</title>
+</head>
+<body>
+    <h2>📋 Your Financial Summary</h2>
+
+    <h3>Total Needs: ₹{{ needs }}</h3>
+    <h3>Total Wants: ₹{{ wants }}</h3>
+    <h3>Total Savings: ₹{{ savings }}</h3>
+
+    <h4>📈 Investment Tip (Live Market-Based)</h4>
+    <p><strong>{{ investment_tip }}</strong></p>
+
+    <h4>📌 Tips to Improve:</h4>
+    <ul>
+        <li>Reduce spending on "Wants" to increase your savings rate.</li>
+        <li>Ensure recurring "Needs" are paid on time.</li>
+        <li>Use savings to start SIPs or invest in sectors performing well.</li>
+    </ul>
+
+    <h4>📑 Transactions:</h4>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Date</th>
+            <th>Details</th>
+            <th>Debit</th>
+            <th>Credit</th>
+            <th>Balance</th>
+            <th>Category</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record['date'] }}</td>
+            <td>{{ record['details'] }}</td>
+            <td>{{ record['debit'] }}</td>
+            <td>{{ record['credit'] }}</td>
+            <td>{{ record['balance'] }}</td>
+            <td>{{ record['category'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><a href="/">⬅ Upload Another File</a> | <a href="/view">📂 View All Stored Transactions</a>
+</body>
+</html>

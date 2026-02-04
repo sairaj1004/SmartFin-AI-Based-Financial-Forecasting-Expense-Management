@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ stock.symbol }} - Prediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2 style="text-align:center;">{{ stock.symbol }} Stock Details</h2>
+    <p style="text-align:center;">Last Close Price: {{ stock.last_close }}</p>
+
+    <!-- Historical Price Graph -->
+    <h3 style="text-align:center;">Historical Price</h3>
+    <div style="width:80%; margin:auto;">
+        <canvas id="historicalChart"></canvas>
+    </div>
+
+    <!-- Prediction Text -->
+    <h3 style="text-align:center;">Predictions</h3>
+    <p style="text-align:center;">
+        Next Day: {{ stock.next_day_prediction }} <br>
+        1 Month: {{ stock['1_month_prediction'] }} <br>
+        1 Year: {{ stock['1_year_prediction'] }}
+    </p>
+
+    <!-- Prediction Graph -->
+    <h3 style="text-align:center;">Prediction Graph</h3>
+    <div style="width:50%; margin:auto;">
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+    <script>
+        // Historical line chart
+        const ctxHist = document.getElementById('historicalChart');
+        const historicalData = {{ historical_chart | safe }};
+        new Chart(ctxHist, {
+            type: 'line',
+            data: {
+                labels: historicalData.labels,
+                datasets: [{
+                    label: 'Historical Price',
+                    data: historicalData.values,
+                    borderColor: 'blue',
+                    backgroundColor: 'rgba(0,0,255,0.1)',
+                    fill: true,
+                    tension: 0.2
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Date' } },
+                    y: { title: { display: true, text: 'Price' } }
+                }
+            }
+        });
+
+        // Prediction bar chart
+        const ctxPred = document.getElementById('predictionChart');
+        const predictionData = {{ prediction_chart | safe }};
+        new Chart(ctxPred, {
+            type: 'bar',
+            data: {
+                labels: predictionData.labels,
+                datasets: [{
+                    label: 'Predicted Price',
+                    data: predictionData.values,
+                    backgroundColor: ['red', 'green', 'blue']
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: false, title: { display: true, text: 'Price' } }
+                }
+            }
+        });
+    </script>
+
+    <p style="text-align:center;"><a href="{{ url_for('index') }}">Back to Table</a></p>
+</body>
+</html>

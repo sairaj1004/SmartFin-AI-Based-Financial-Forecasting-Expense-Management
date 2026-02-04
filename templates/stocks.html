@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Predictions</title>
+    <style>
+        table { width: 80%; margin: auto; border-collapse: collapse; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Stock Predictions ({{ method|capitalize }})</h2>
+    <table>
+        <tr>
+            <th>Symbol</th>
+            <th>Current Price</th>
+            <th>Next Day Prediction</th>
+            <th>1 Month Prediction</th>
+            <th>1 Year Prediction</th>
+            <th>Graph</th>
+        </tr>
+        {% for stock in stocks %}
+        <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.current_price }}</td>
+            <td>{{ stock.predicted_1d }}</td>
+            <td>{{ stock.predicted_1m }}</td>
+            <td>{{ stock.predicted_1y }}</td>
+            <td><a href="/predict_stock?symbol={{ stock.symbol }}&method={{ method }}&days=365">View Graph</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

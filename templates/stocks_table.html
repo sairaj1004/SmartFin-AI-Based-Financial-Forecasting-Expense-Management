@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Predictions</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        input { margin-bottom: 10px; padding: 5px; width: 200px; }
+        a { color: blue; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>All Stock Predictions</h1>
+    <input type="text" id="searchBox" placeholder="Search by symbol..." onkeyup="filterTable()">
+
+    <table id="stocksTable">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Last Close</th>
+                <th>Next Day Prediction</th>
+                <th>1 Month Prediction</th>
+                <th>1 Year Prediction</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in stocks %}
+            <tr>
+                <td><a href="{{ url_for('stock_graph', symbol=stock.symbol) }}">{{ stock.symbol }}</a></td>
+                <td>{{ stock.last_close }}</td>
+                <td>{{ stock.next_day_prediction }}</td>
+                <td>{{ stock['1_month_prediction'] }}</td>
+                <td>{{ stock['1_year_prediction'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        function filterTable() {
+            let input = document.getElementById("searchBox").value.toUpperCase();
+            let table = document.getElementById("stocksTable");
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let td = tr[i].getElementsByTagName("td")[0];
+                if (td) {
+                    let txtValue = td.textContent || td.innerText;
+                    tr[i].style.display = txtValue.toUpperCase().indexOf(input) > -1 ? "" : "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Stock Investment Tip</title>
+</head>
+<body>
+    <h2>📊 Check Real-Time Investment Tip</h2>
+
+    <form action="/teststock" method="post">
+        <label for="savings">Enter your savings amount (₹):</label>
+        <input type="number" name="savings" id="savings" required>
+        <button type="submit">Get Investment Tip</button>
+    </form>
+
+    {% if investment_tip %}
+        <h3>💡 Suggested Tip:</h3>
+        <p><strong>{{ investment_tip }}</strong></p>
+
+        <h4>📈 Sector Changes Today:</h4>
+        <ul>
+        {% for sector, change in sector_changes.items() %}
+            <li>{{ sector }}: {{ change }}%</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <br><a href="/">← Back to Upload Page</a>
+</body>
+</html>

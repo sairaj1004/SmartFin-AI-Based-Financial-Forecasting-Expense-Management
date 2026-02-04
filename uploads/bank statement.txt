@@ -1,0 +1,24 @@
+Date,Details,Debit,Credit,Balance
+01 Jul 2025,Salary July,,50000,50000
+05 Jul 2025,Netflix Subscription,499,,49501
+10 Jul 2025,Electricity Bill,1600,,47901
+12 Jul 2025,Amazon Purchase,2200,,45701
+15 Jul 2025,Zomato Order,650,,45051
+20 Jul 2025,Rent Payment,12000,,33051
+25 Jul 2025,Petrol Pump,1000,,32051
+01 Aug 2025,Salary August,,50000,82051
+05 Aug 2025,Netflix Subscription,499,,81552
+10 Aug 2025,Electricity Bill,1620,,79932
+12 Aug 2025,Big Bazaar Shopping,3000,,76932
+15 Aug 2025,Swiggy Order,700,,76232
+20 Aug 2025,Rent Payment,12000,,64232
+25 Aug 2025,Petrol Pump,950,,63282
+01 Sep 2025,Salary September,,50000,113282
+03 Sep 2025,Netflix Subscription,499,,112783
+05 Sep 2025,Electricity Bill,1700,,111083
+08 Sep 2025,Flipkart Order,2400,,108683
+10 Sep 2025,Swiggy Order,800,,107883
+15 Sep 2025,Petrol Pump,1050,,106833
+20 Sep 2025,Rent Payment,12000,,94833
+25 Sep 2025,Medical Bill,1800,,93033
+28 Sep 2025,Grocery Store,2500,,90533
